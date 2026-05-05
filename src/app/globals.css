@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════════════════════════
+   Sem · CodeWithAli — design tokens.
+   Same dark-mode + glow vocabulary as Ali's flagship, restyled for
+   a showcase-led developer portfolio under the CodeWithAli umbrella.
+   ════════════════════════════════════════════════════════════ */
+@theme {
+  --color-canvas: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-2: #111113;
+  --color-surface-3: #1a1a1d;
+
+  --color-ink: #ffffff;
+  --color-ink-2: rgba(255, 255, 255, 0.72);
+  --color-ink-3: rgba(255, 255, 255, 0.46);
+  --color-ink-4: rgba(255, 255, 255, 0.22);
+
+  --color-line: rgba(255, 255, 255, 0.07);
+  --color-line-2: rgba(255, 255, 255, 0.13);
+
+  /* Apple system blues / purples — same family as Ali's. */
+  --color-accent: #0a84ff;       /* primary — same as Ali */
+  --color-accent-2: #5e9eff;
+  --color-violet: #bf5af2;
+  --color-teal: #30d158;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Reset & base ─────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; color-scheme: dark; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: clip;
+}
+::selection { background: var(--color-accent); color: white; }
+
+/* ── Typography ───────────────────────────────────────────────── */
+.type-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+.type-display-lg {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+.type-display-md {
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+.type-title {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+.type-body-lg {
+  font-size: 19px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+}
+.type-body {
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+.type-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-ink-3);
+}
+.type-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+/* ── Layout ───────────────────────────────────────────────────── */
+.container-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+@media (max-width: 720px) {
+  .container-page { padding-left: 20px; padding-right: 20px; }
+}
+
+/* ── Atoms ────────────────────────────────────────────────────── */
+.pulse-blue {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 0 rgba(10, 132, 255, 0.65);
+  animation: pulse-blue 2s ease-in-out infinite;
+}
+@keyframes pulse-blue {
+  0% { box-shadow: 0 0 0 0 rgba(10, 132, 255, 0.55); }
+  70% { box-shadow: 0 0 0 10px rgba(10, 132, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(10, 132, 255, 0); }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition: transform 0.25s, background 0.25s, border-color 0.25s, opacity 0.25s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--color-accent);
+  color: white;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 8px 24px rgba(10, 132, 255, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.18) inset;
+}
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-ghost {
+  border: 1px solid var(--color-line-2);
+  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.02);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--color-ink-3); }
+
+/* GPU acceleration shorthand */
+.gpu { transform: translateZ(0); will-change: transform; }
+
+/* Subtle border treatment used across cards */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+}
+
+/* Glow ring used on hover */
+.hover-glow {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.4s;
+}
+.hover-glow::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(10, 132, 255, 0.18),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+  z-index: -1;
+}
+.hover-glow:hover { transform: translateY(-4px); border-color: var(--color-line-2); }
+.hover-glow:hover::after { opacity: 1; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
